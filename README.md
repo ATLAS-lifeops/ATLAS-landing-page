@@ -12,9 +12,11 @@
 │   ├── app/                # React-приложение и секции лендинга
 │   ├── assets/             # Изображения и брендовые ассеты
 │   └── styles/             # Глобальные стили, токены и анимации
-├── Dockerfile              # Production image: Vite build + nginx
-├── docker-compose.yml      # Локальный запуск production-сборки
-├── nginx.conf              # SPA-конфиг nginx
+├── infra/
+│   ├── compose/            # Локальный запуск production-сборки
+│   ├── docker/             # Production image: Vite build + nginx
+│   └── nginx/              # SPA-конфиг nginx
+├── docs/                   # Атрибуции, guidelines и справочные материалы
 ├── package.json
 └── vite.config.ts
 ```
@@ -31,7 +33,7 @@ Vite выведет локальный адрес, обычно `http://localhos
 ## Запуск через Docker
 
 ```bash
-docker compose up --build -d
+docker compose -f infra/compose/docker-compose.yml up --build -d
 ```
 
 Сайт будет доступен на `http://localhost:18081`.
@@ -39,7 +41,7 @@ docker compose up --build -d
 Остановить контейнер:
 
 ```bash
-docker compose down
+docker compose -f infra/compose/docker-compose.yml down
 ```
 
 ## Production build

@@ -20,8 +20,7 @@ Thumbs.db
 *.swp
 *.swo
 
-docker-compose.yml
 README.md
-ATTRIBUTIONS.md
-guidelines
+docs
+infra/compose/docker-compose.yml
 src/imports
