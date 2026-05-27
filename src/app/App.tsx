@@ -15,6 +15,8 @@ import compasImage from "../assets/Compas.png";
 import checkMarkImage from "../assets/CheckMark.png";
 import lotusImage from "../assets/Lotus.png";
 import notePadImage from "../assets/Notepad.png";
+import faviconBlack from "../assets/faviconBlack.ico";
+import faviconWhite from "../assets/faviconWhite.ico";
 import img1 from "../assets/showcase/image-1.png";
 import img2 from "../assets/showcase/image-2.png";
 import img3 from "../assets/showcase/image-3.png";
@@ -22,74 +24,123 @@ import img4 from "../assets/showcase/image-4.png";
 import { AtlasMark } from "./components/AtlasMark";
 import { DiamondNetwork } from "./components/DiamondNetwork";
 import { LanguageGate } from "./components/LanguageGate";
+import { LanguageGraph } from "./components/LanguageGraph";
 import { ChatPreview } from "./components/ChatPreview";
 import { AgentsNetwork } from "./components/AgentsNetwork";
 import { ProductLoop } from "./components/ProductLoop";
 import { i18n, type Lang } from "./components/i18n";
 
 const GITHUB_URL = "https://github.com/ATLAS-lifeops/ATLAS";
-const TELEGRAM_URL = "https://t.me/atlas_lifeops_bot";
+const TELEGRAM_URL = "https://t.me/atlaslifeops";
 
 type Theme = "light" | "dark";
 
+function getScheduledTheme(now = new Date()): Theme {
+  const hour = now.getHours();
+  return hour >= 8 && hour < 19 ? "light" : "dark";
+}
+
+function getMsUntilNextThemeChange(now = new Date()) {
+  const next = new Date(now);
+  const hour = now.getHours();
+
+  if (hour < 8) {
+    next.setHours(8, 0, 0, 0);
+  } else if (hour < 19) {
+    next.setHours(19, 0, 0, 0);
+  } else {
+    next.setDate(next.getDate() + 1);
+    next.setHours(8, 0, 0, 0);
+  }
+
+  return Math.max(1000, next.getTime() - now.getTime());
+}
+
 function useTheme(): [Theme, () => void] {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "light";
-    const stored = window.localStorage.getItem("atlas-theme") as Theme | null;
-    if (stored) return stored;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  });
+  const [theme, setTheme] = useState<Theme>(getScheduledTheme);
+
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
-    window.localStorage.setItem("atlas-theme", theme);
+    let favicon = document.querySelector<HTMLLinkElement>("link[rel='icon']");
+    if (!favicon) {
+      favicon = document.createElement("link");
+      favicon.rel = "icon";
+      document.head.appendChild(favicon);
+    }
+    favicon.href = theme === "dark" ? faviconWhite : faviconBlack;
   }, [theme]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    let timeoutId: number;
+
+    const syncTheme = () => {
+      setTheme(getScheduledTheme());
+      timeoutId = window.setTimeout(syncTheme, getMsUntilNextThemeChange());
+    };
+
+    syncTheme();
+    return () => window.clearTimeout(timeoutId);
+  }, []);
+
   return [theme, () => setTheme((t) => (t === "dark" ? "light" : "dark"))];
 }
 
 function ThemeToggle({
   theme,
   toggle,
-  lang,
 }: {
   theme: Theme;
   toggle: () => void;
-  lang: Lang;
 }) {
-  const t = i18n[lang].theme;
   return (
     <button
       onClick={toggle}
       aria-label="toggle theme"
-      className="group flex items-center gap-2 px-3 py-1.5 transition-all"
+      aria-pressed={theme === "dark"}
+      className="group relative inline-flex h-[42px] w-[84px] items-center justify-between px-2.5 transition-all hover:-translate-y-px"
       style={{
-        border: "1px solid var(--atlas-line-strong)",
+        border: "1px solid color-mix(in oklab, var(--atlas-line-strong) 72%, var(--atlas-electric) 28%)",
         borderRadius: 999,
-        background: "var(--atlas-surface)",
+        background:
+          theme === "dark"
+            ? "linear-gradient(135deg, color-mix(in oklab, var(--atlas-surface-2) 82%, var(--atlas-cyan) 18%), var(--atlas-surface))"
+            : "linear-gradient(135deg, color-mix(in oklab, var(--atlas-surface) 86%, var(--atlas-electric) 14%), var(--atlas-surface-2))",
         color: "var(--atlas-text)",
-        fontSize: "var(--atlas-text-xs)",
-        fontWeight: 500,
-        letterSpacing: "0.04em",
+        boxShadow:
+          "var(--atlas-shadow-sm), inset 0 1px 0 0 var(--atlas-inner-highlight), 0 0 24px color-mix(in oklab, var(--atlas-cyan) 10%, transparent)",
       }}
     >
-      <span
-        className="flex h-5 w-5 items-center justify-center rounded-full"
+      <Sun
+        size={16}
         style={{
+          color:
+            theme === "dark" ? "var(--atlas-text-subtle)" : "var(--atlas-electric)",
+          zIndex: 2,
+        }}
+      />
+      <Moon
+        size={16}
+        style={{
+          color: theme === "dark" ? "var(--atlas-cyan)" : "var(--atlas-text-subtle)",
+          zIndex: 2,
+        }}
+      />
+      <span
+        className="absolute top-1 flex h-[34px] w-[34px] items-center justify-center rounded-full transition-transform duration-300"
+        style={{
+          left: 4,
+          transform: theme === "dark" ? "translateX(40px)" : "translateX(0)",
           background:
             theme === "dark"
               ? "var(--atlas-graphite-soft)"
               : "var(--atlas-canvas)",
-          color:
-            theme === "dark" ? "var(--atlas-cyan)" : "var(--atlas-electric)",
+          border: "1px solid var(--atlas-line)",
+          boxShadow:
+            "0 8px 18px rgba(10, 12, 16, 0.14), inset 0 1px 0 0 var(--atlas-inner-highlight)",
         }}
-      >
-        {theme === "dark" ? <Moon size={12} /> : <Sun size={12} />}
-      </span>
-      <span className="atlas-mono">
-        {theme === "dark" ? t.dark : t.light}
-      </span>
+      />
     </button>
   );
 }
@@ -98,17 +149,19 @@ function PrimaryButton({
   children,
   href,
   icon,
+  showArrow = true,
 }: {
   children: React.ReactNode;
   href?: string;
   icon?: React.ReactNode;
+  showArrow?: boolean;
 }) {
   return (
     <a
       href={href}
       target={href?.startsWith("http") ? "_blank" : undefined}
       rel="noreferrer"
-      className="inline-flex min-h-[56px] items-center gap-3 px-7 py-3.5 transition-all hover:-translate-y-px"
+      className="inline-flex min-h-[56px] items-center gap-3 px-7 py-3.5 transition-all hover:-translate-y-px hover:shadow-[0_0_0_1px_color-mix(in_oklab,var(--atlas-cyan)_38%,transparent),0_0_32px_color-mix(in_oklab,var(--atlas-cyan)_30%,transparent),0_18px_42px_rgba(10,12,16,0.18)]"
       style={{
         background: "var(--atlas-graphite)",
         color: "var(--atlas-canvas)",
@@ -122,7 +175,7 @@ function PrimaryButton({
     >
       {icon}
       {children}
-      <ArrowRight size={18} />
+      {showArrow && <ArrowRight size={18} />}
     </a>
   );
 }
@@ -141,7 +194,7 @@ function GhostButton({
       href={href}
       target={href?.startsWith("http") ? "_blank" : undefined}
       rel="noreferrer"
-      className="inline-flex min-h-[56px] items-center gap-3 px-7 py-3.5 transition-colors"
+      className="inline-flex min-h-[56px] items-center gap-3 px-7 py-3.5 transition-all hover:-translate-y-px hover:shadow-[0_0_0_1px_color-mix(in_oklab,var(--atlas-electric)_28%,transparent),0_0_28px_color-mix(in_oklab,var(--atlas-cyan)_22%,transparent),0_14px_34px_rgba(10,12,16,0.12)]"
       style={{
         background: "var(--atlas-surface)",
         color: "var(--atlas-text)",
@@ -162,7 +215,8 @@ function SectionLabel({ index, label }: { index: string; label: string }) {
     <div
       className="atlas-mono flex items-center gap-3"
       style={{
-        fontSize: "var(--atlas-text-sm)",
+        fontSize: "var(--atlas-text-base)",
+        fontWeight: 650,
         letterSpacing: "0.22em",
         color: "var(--atlas-text-subtle)",
       }}
@@ -172,7 +226,7 @@ function SectionLabel({ index, label }: { index: string; label: string }) {
         className="h-px w-10"
         style={{ background: "var(--atlas-line-strong)" }}
       />
-      {label.toUpperCase()}
+      {label}
     </div>
   );
 }
@@ -231,7 +285,7 @@ function CopyCode({ code, label }: { code: string; label: string }) {
               style={{ background: "rgba(255,255,255,0.18)" }}
             />
           </span>
-          {label.toUpperCase()}
+          {label}
         </span>
         <button
           onClick={() => {
@@ -519,17 +573,16 @@ function LaunchCTA() {
           href={TELEGRAM_URL}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex h-16 w-full items-center justify-center gap-3 px-10 transition-all hover:-translate-y-px sm:w-[260px]"
+          className="inline-flex h-16 w-full items-center justify-center gap-3 px-10 transition-all hover:-translate-y-px hover:shadow-[0_0_0_1px_color-mix(in_oklab,var(--atlas-cyan)_42%,transparent),0_0_38px_color-mix(in_oklab,var(--atlas-cyan)_32%,transparent),0_20px_48px_rgba(10,12,16,0.22)] sm:w-[260px]"
           style={{
-            background: "#11151C",
+            background: "var(--atlas-launch-telegram-bg)",
             color: "#F7F8FB",
             borderRadius: 999,
             fontSize: "var(--atlas-text-base)",
             fontWeight: 600,
             letterSpacing: "0.01em",
-            border: "1px solid rgba(255,255,255,0.08)",
-            boxShadow:
-              "0 18px 42px rgba(10,12,16,0.18), 0 0 34px color-mix(in oklab, var(--atlas-cyan) 10%, transparent), inset 0 1px 0 0 rgba(255,255,255,0.12)",
+            border: "1px solid var(--atlas-launch-telegram-border)",
+            boxShadow: "var(--atlas-launch-telegram-shadow)",
           }}
         >
           <Send size={18} />
@@ -539,7 +592,7 @@ function LaunchCTA() {
           href={GITHUB_URL}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex h-16 w-full items-center justify-center gap-3 px-10 transition-all hover:-translate-y-px sm:w-[260px]"
+          className="inline-flex h-16 w-full items-center justify-center gap-3 px-10 transition-all hover:-translate-y-px hover:shadow-[0_0_0_1px_color-mix(in_oklab,var(--atlas-electric)_26%,transparent),0_0_34px_color-mix(in_oklab,var(--atlas-cyan)_20%,transparent),0_18px_42px_rgba(10,12,16,0.14)] sm:w-[260px]"
           style={{
             background: "var(--atlas-surface-elevated)",
             color: "var(--atlas-text)",
@@ -585,20 +638,28 @@ export default function App() {
       style={{ background: "var(--atlas-canvas)", color: "var(--atlas-text)" }}
     >
       <header
-        className="sticky top-0 z-40"
+        className="sticky top-3 z-40 px-4"
         style={{
           background: "transparent",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
-          borderBottom: "1px solid transparent",
         }}
       >
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-5">
-          <a href="#top" className="flex items-center gap-3">
-            <AtlasMark size={32} />
+        <div
+          className="mx-auto flex max-w-[1240px] items-center justify-between gap-5 px-5 py-3.5 md:px-6"
+          style={{
+            background: "var(--atlas-surface-elevated)",
+            border: "1px solid var(--atlas-line)",
+            borderRadius: 999,
+            boxShadow:
+              "var(--atlas-shadow-md), inset 0 1px 0 0 var(--atlas-inner-highlight)",
+            backdropFilter: "blur(18px) saturate(150%)",
+            WebkitBackdropFilter: "blur(18px) saturate(150%)",
+          }}
+        >
+          <a href="#top" className="flex items-center gap-3.5">
+            <AtlasMark size={38} />
             <span
               style={{
-                fontSize: "var(--atlas-text-lg)",
+                fontSize: "24px",
                 fontWeight: 600,
                 letterSpacing: "0.04em",
               }}
@@ -606,30 +667,33 @@ export default function App() {
               ATLAS
             </span>
           </a>
-          <nav className="hidden gap-8 lg:flex">
-            {[
-              ["#context", t.nav.context],
-              ["#product", t.nav.product],
-              ["#how", t.nav.howItWorks],
-              ["#for-whom", t.nav.forWhom],
-              ["#agents", t.nav.agents],
-              ["#launch", t.nav.launch],
-            ].map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                style={{
-                  fontSize: "var(--atlas-text-base)",
-                  color: "var(--atlas-text-muted)",
-                }}
-                className="transition-colors hover:text-[var(--atlas-text)]"
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
           <div className="flex items-center gap-3">
-            <ThemeToggle theme={theme} toggle={toggleTheme} lang={lang} />
+            <nav
+              className="mr-5 hidden items-center gap-5 lg:flex"
+            >
+              {[
+                ["#context", t.nav.context],
+                ["#product", t.nav.product],
+                ["#how", t.nav.howItWorks],
+                ["#for-whom", t.nav.forWhom],
+                ["#agents", t.nav.agents],
+                ["#launch", t.nav.launch],
+              ].map(([href, label]) => (
+                <a
+                  key={href}
+                  href={href}
+                  style={{
+                    fontSize: "var(--atlas-text-md)",
+                    color: "var(--atlas-text-muted)",
+                    fontWeight: 500,
+                  }}
+                  className="py-2 transition-colors hover:text-[var(--atlas-text)]"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <ThemeToggle theme={theme} toggle={toggleTheme} />
           </div>
         </div>
       </header>
@@ -645,7 +709,11 @@ export default function App() {
             boxShadow: "0 28px 80px rgba(10, 12, 16, 0.08)",
           }}
           aria-hidden="true"
-        />
+        >
+          <div className="absolute inset-0 opacity-45">
+            <LanguageGraph />
+          </div>
+        </div>
         <div
           className="pointer-events-none absolute inset-x-0 bottom-[-96px] h-[320px] rounded-b-[36px] md:rounded-b-[56px]"
           style={{
@@ -657,7 +725,7 @@ export default function App() {
           aria-hidden="true"
         />
         <DiamondNetwork density={14} />
-        <div className="relative mx-auto max-w-[1200px] px-6 pb-20 pt-24 md:pb-24 md:pt-36">
+        <div className="relative mx-auto max-w-[1200px] px-6 pb-16 pt-24 md:pb-20 md:pt-32">
           <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
               <h1
@@ -683,7 +751,11 @@ export default function App() {
                 {t.hero.sub}
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
-                <PrimaryButton href={TELEGRAM_URL} icon={<Send size={14} />}>
+                <PrimaryButton
+                  href={TELEGRAM_URL}
+                  icon={<Send size={14} />}
+                  showArrow={false}
+                >
                   {t.hero.cta}
                 </PrimaryButton>
                 <GhostButton href="#how">{t.hero.secondary}</GhostButton>
@@ -693,35 +765,11 @@ export default function App() {
               <ChatPreview lang={lang} />
             </div>
           </div>
-          <div className="relative mt-20 flex justify-center md:mt-24">
-            <div
-              className="text-center"
-              style={{
-                color: "var(--atlas-text)",
-                fontSize: "clamp(13px, 1.55vw, 18px)",
-                lineHeight: 1.5,
-                maxWidth: 820,
-                textWrap: "balance",
-              }}
-            >
-              <span
-                className="atlas-mono inline-block whitespace-nowrap uppercase"
-                style={{
-                  letterSpacing: "0.18em",
-                  color: "var(--atlas-text)",
-                  textShadow:
-                    "0 0 24px color-mix(in oklab, var(--atlas-cyan) 30%, transparent), 0 10px 34px rgba(10, 12, 16, 0.16)",
-                }}
-              >
-                {t.hero.taglineLead} {t.hero.taglineAccent}
-              </span>
-            </div>
-          </div>
         </div>
       </section>
 
       <section id="context" className="relative scroll-mt-24">
-        <div className="mx-auto max-w-[1200px] px-6 py-28 md:py-36">
+        <div className="mx-auto max-w-[1200px] px-6 py-20 md:py-28">
           <SectionLabel
             index="01"
             label={lang === "ru" ? "Контекст" : "Context"}
@@ -798,13 +846,13 @@ export default function App() {
 
       <section id="product" className="relative scroll-mt-24">
         <DiamondNetwork density={10} className="opacity-50" />
-        <div className="relative mx-auto max-w-[1200px] px-6 py-28 md:py-36">
+        <div className="relative mx-auto max-w-[1200px] px-6 py-20 md:py-28">
           <ProductLoop lang={lang} />
         </div>
       </section>
 
       <section id="how" className="relative scroll-mt-24">
-        <div className="mx-auto max-w-[1200px] px-6 py-28 md:py-36">
+        <div className="mx-auto max-w-[1200px] px-6 py-20 md:py-28">
           <SectionLabel index="03" label={t.how.title} />
           <div className="mt-6">
             <H2>
@@ -1002,13 +1050,13 @@ export default function App() {
       </section>
 
       <section id="agents" className="relative scroll-mt-24">
-        <div className="relative mx-auto max-w-[1200px] px-6 py-28 md:py-36">
+        <div className="relative mx-auto max-w-[1200px] px-6 py-20 md:py-28">
           <AgentsNetwork lang={lang} />
         </div>
       </section>
 
       <section id="for-whom" className="relative scroll-mt-24">
-        <div className="relative mx-auto max-w-[1200px] px-6 py-28 md:py-36">
+        <div className="relative mx-auto max-w-[1200px] px-6 py-20 md:py-28">
           <SectionLabel
             index="05"
             label={lang === "ru" ? "Для кого" : "For whom"}
@@ -1142,7 +1190,7 @@ export default function App() {
 
       <section id="launch" className="relative scroll-mt-24">
         <DiamondNetwork density={12} className="opacity-50" />
-        <div className="relative mx-auto max-w-[1200px] px-6 py-28 md:py-36">
+        <div className="relative mx-auto max-w-[1200px] px-6 py-20 md:py-28">
           <SectionLabel index="06" label={t.nav.launch} />
           <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <H2>{t.launch.title}</H2>

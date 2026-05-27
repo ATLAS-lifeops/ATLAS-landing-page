@@ -24,8 +24,6 @@ export const i18n = {
       sub: "ATLAS помогает видеть состояние, держать фокус, отслеживать привычки и собирать день в понятную систему через Telegram.",
       cta: "Telegram канал",
       secondary: "Как это работает",
-      taglineLead: "Разработанный для того, чтобы помочь вам",
-      taglineAccent: "делать больше с меньшим стрессом",
     },
     chat: {
       title: "Один контекст. Один ритм.",
@@ -195,8 +193,6 @@ export const i18n = {
       sub: "ATLAS helps you understand your state, keep focus, track habits and organize your day through Telegram.",
       cta: "Telegram channel",
       secondary: "How it works",
-      taglineLead: "Designed to help you",
-      taglineAccent: "do more with less stress",
     },
     chat: {
       title: "One context. One rhythm.",

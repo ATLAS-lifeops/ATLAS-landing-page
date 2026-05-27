@@ -1,11 +1,21 @@
+import {
+  ArrowLeft,
+  CheckCheck,
+  Mic,
+  MoreVertical,
+  Paperclip,
+  Send,
+} from "lucide-react";
 import { AtlasMark } from "./AtlasMark";
 import { i18n, type Lang } from "./i18n";
+import { LanguageGraph } from "./LanguageGraph";
 
-const consoleCopy = {
+const telegramCopy = {
   ru: {
-    state: "Состояние",
+    online: "в сети",
+    date: "Сегодня",
     focus: "Фокус дня",
-    plan: "План",
+    accepted: "Принял check-in. Собираю день под реальное состояние.",
     stateLabels: ["Энергия", "Фокус", "Стресс"],
     focusText: "Один спокойный главный фокус, без перегруза.",
     planItems: [
@@ -13,13 +23,16 @@ const consoleCopy = {
       "Прогулка и обед без экранов",
       "Короткая вечерняя рефлексия",
     ],
-    handle: "@atlas_lifeops_bot",
-    note: "Telegram · ATLAS Core",
+    handle: "@atlaslifeops",
+    placeholder: "Сообщение",
+    timeUser: "09:12",
+    timeBot: "09:13",
   },
   en: {
-    state: "State",
+    online: "online",
+    date: "Today",
     focus: "Daily focus",
-    plan: "Plan",
+    accepted: "Check-in received. Shaping the day around your real state.",
     stateLabels: ["Energy", "Focus", "Stress"],
     focusText: "One calm primary focus, no overload.",
     planItems: [
@@ -27,244 +40,269 @@ const consoleCopy = {
       "Walk and lunch without screens",
       "Short evening reflection",
     ],
-    handle: "@atlas_lifeops_bot",
-    note: "Telegram · ATLAS Core",
+    handle: "@atlaslifeops",
+    placeholder: "Message",
+    timeUser: "09:12",
+    timeBot: "09:13",
   },
 } as const;
 
 export function ChatPreview({ lang }: { lang: Lang }) {
-  const c = consoleCopy[lang];
+  const c = telegramCopy[lang];
   const tChat = i18n[lang].chat;
   const values = [7, 6, 5];
 
   return (
     <div
-      className="overflow-hidden"
+      className="relative overflow-hidden p-3 sm:p-4"
       style={{
-        background: "var(--atlas-surface)",
-        border: "1px solid var(--atlas-line)",
+        background:
+          "linear-gradient(150deg, #77b8f2 0%, #48a0e8 42%, #2580d8 100%)",
+        border: "1px solid rgba(255,255,255,0.46)",
         borderRadius: "var(--atlas-radius-xl)",
         boxShadow:
-          "var(--atlas-shadow-md), inset 0 1px 0 0 var(--atlas-inner-highlight)",
+          "0 28px 70px rgba(21, 118, 202, 0.28), inset 0 1px 0 0 rgba(255,255,255,0.35)",
       }}
     >
       <div
-        className="flex items-center justify-between px-5 py-3"
-        style={{ borderBottom: "1px solid var(--atlas-line)" }}
+        className="pointer-events-none absolute inset-0 opacity-55"
+        aria-hidden="true"
       >
-        <div className="flex items-center gap-3">
-          <AtlasMark size={22} />
-          <div>
-            <div
-              style={{
-                fontSize: "var(--atlas-text-sm)",
-                fontWeight: 500,
-                color: "var(--atlas-text)",
-                letterSpacing: "0.01em",
-              }}
-            >
-              ATLAS
-            </div>
-            <div
-              className="atlas-mono"
-              style={{
-                fontSize: "var(--atlas-text-xs)",
-                color: "var(--atlas-text-subtle)",
-              }}
-            >
-              {c.handle}
-            </div>
-          </div>
-        </div>
+        <LanguageGraph />
+      </div>
+      <div
+        className="relative z-10 mx-auto overflow-hidden"
+        style={{
+          maxWidth: 500,
+          background: "#f3f7fb",
+          borderRadius: 22,
+          boxShadow: "0 18px 45px rgba(24, 73, 118, 0.18)",
+        }}
+      >
         <div
-          className="atlas-mono"
+          className="flex items-center justify-between gap-3 px-3.5 py-3 sm:px-4"
           style={{
-            fontSize: 10,
-            letterSpacing: "0.22em",
-            color: "var(--atlas-text-subtle)",
+            background: "linear-gradient(180deg, #5aa1dd 0%, #438ecc 100%)",
+            color: "#fff",
           }}
         >
-          {c.note.toUpperCase()}
-        </div>
-      </div>
-
-      <div
-        className="space-y-3 px-5 py-5"
-        style={{ background: "var(--atlas-canvas)" }}
-      >
-        <div className="flex justify-end">
-          <div
-            className="max-w-[78%] px-3.5 py-2 atlas-mono"
-            style={{
-              background: "var(--atlas-graphite)",
-              color: "var(--atlas-canvas)",
-              borderRadius: 12,
-              borderBottomRightRadius: 4,
-              fontSize: "var(--atlas-text-xs)",
-              letterSpacing: "0.01em",
-            }}
-          >
-            {tChat.user}
-          </div>
-        </div>
-
-        <ConsoleBlock label={c.state}>
-          <div className="grid grid-cols-3 gap-3">
-            {c.stateLabels.map((label, i) => (
-              <div key={label}>
-                <div
-                  className="atlas-mono"
-                  style={{
-                    fontSize: 10,
-                    letterSpacing: "0.18em",
-                    color: "var(--atlas-text-subtle)",
-                  }}
-                >
-                  {label.toUpperCase()}
-                </div>
-                <div className="mt-1.5 flex items-center gap-2">
-                  <span
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "var(--atlas-text-md)",
-                      color: "var(--atlas-text)",
-                    }}
-                  >
-                    {values[i]}
-                  </span>
-                  <span
-                    className="atlas-mono"
-                    style={{
-                      fontSize: 10,
-                      color: "var(--atlas-text-subtle)",
-                    }}
-                  >
-                    /10
-                  </span>
-                </div>
-                <div
-                  className="mt-1.5 h-[3px] w-full overflow-hidden"
-                  style={{
-                    background: "var(--atlas-line)",
-                    borderRadius: 2,
-                  }}
-                >
-                  <div
-                    style={{
-                      width: `${values[i] * 10}%`,
-                      height: "100%",
-                      background:
-                        i === 2
-                          ? "var(--atlas-text-muted)"
-                          : "var(--atlas-graphite)",
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </ConsoleBlock>
-
-        <ConsoleBlock label={c.focus}>
-          <div
-            style={{
-              fontSize: "var(--atlas-text-sm)",
-              color: "var(--atlas-text)",
-              lineHeight: 1.5,
-            }}
-          >
-            {c.focusText}
-          </div>
-        </ConsoleBlock>
-
-        <ConsoleBlock label={c.plan}>
-          <ul className="space-y-2">
-            {c.planItems.map((item, i) => (
-              <li
-                key={i}
-                className="flex items-start gap-3"
+          <div className="flex min-w-0 items-center gap-3">
+            <ArrowLeft size={18} className="flex-shrink-0" />
+            <div
+              className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full"
+              style={{
+                background: "rgba(255,255,255,0.96)",
+                color: "#247bc1",
+              }}
+            >
+              <AtlasMark size={22} variant="light" />
+            </div>
+            <div className="min-w-0">
+              <div
+                className="truncate"
                 style={{
                   fontSize: "var(--atlas-text-sm)",
-                  color: "var(--atlas-text)",
-                  lineHeight: 1.45,
+                  fontWeight: 600,
+                  letterSpacing: "0.01em",
                 }}
               >
-                <span
-                  className="atlas-mono"
-                  style={{
-                    fontSize: 10,
-                    letterSpacing: "0.18em",
-                    color: "var(--atlas-text-subtle)",
-                    paddingTop: 3,
-                  }}
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </ConsoleBlock>
+                ATLAS
+              </div>
+              <div
+                className="truncate"
+                style={{
+                  fontSize: "var(--atlas-text-xs)",
+                  color: "rgba(255,255,255,0.78)",
+                }}
+              >
+                {c.online} · {c.handle}
+              </div>
+            </div>
+          </div>
+          <MoreVertical size={18} className="flex-shrink-0" />
+        </div>
 
         <div
-          className="flex items-center gap-2 atlas-mono pt-1"
+          className="space-y-3 px-3.5 py-4 sm:px-4"
           style={{
-            fontSize: 10,
-            letterSpacing: "0.18em",
-            color: "var(--atlas-text-subtle)",
+            background:
+              "radial-gradient(circle at 18% 12%, rgba(255,255,255,0.62), transparent 26%), linear-gradient(135deg, #e8f2fb 0%, #d7e9f6 100%)",
           }}
         >
-          <span className="flex gap-1">
-            {[0, 1, 2].map((i) => (
-              <span
-                key={i}
-                className="h-1 w-1 rounded-full atlas-pulse-line"
-                style={{
-                  background: "var(--atlas-text-subtle)",
-                  animationDelay: `${i * 0.25}s`,
-                }}
-              />
-            ))}
-          </span>
-          {tChat.typing.toUpperCase()}
+          <div className="flex justify-center">
+            <div
+              className="px-3 py-1"
+              style={{
+                background: "rgba(91, 129, 160, 0.22)",
+                color: "#fff",
+                borderRadius: 999,
+                fontSize: 11,
+                fontWeight: 600,
+                textShadow: "0 1px 1px rgba(35, 83, 124, 0.2)",
+              }}
+            >
+              {c.date}
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <div
+              className="max-w-[86%] rounded-2xl px-3.5 py-2"
+              style={{
+                background: "#d9fdd3",
+                color: "#101820",
+                borderBottomRightRadius: 5,
+                boxShadow: "0 1px 1px rgba(43, 82, 50, 0.12)",
+              }}
+            >
+              <div
+                className="atlas-mono"
+                style={{ fontSize: "var(--atlas-text-xs)", lineHeight: 1.45 }}
+              >
+                {tChat.user}
+              </div>
+              <div
+                className="mt-1 flex items-center justify-end gap-1"
+                style={{ color: "#4f9b62", fontSize: 10 }}
+              >
+                {c.timeUser}
+                <CheckCheck size={13} />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-start">
+            <div
+              className="max-w-[92%] rounded-2xl px-3.5 py-3"
+              style={{
+                background: "#fff",
+                color: "#101820",
+                borderBottomLeftRadius: 5,
+                boxShadow: "0 1px 2px rgba(34, 73, 110, 0.14)",
+              }}
+            >
+              <div style={{ fontSize: "var(--atlas-text-sm)", lineHeight: 1.45 }}>
+                {c.accepted}
+              </div>
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {c.stateLabels.map((label, i) => (
+                  <MetricPill
+                    key={label}
+                    label={label}
+                    value={values[i]}
+                    muted={i === 2}
+                  />
+                ))}
+              </div>
+              <div
+                className="mt-3 rounded-xl px-3 py-2"
+                style={{ background: "#f2f7fb" }}
+              >
+                <div
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 600,
+                    color: "#3487c9",
+                  }}
+                >
+                  {c.focus}
+                </div>
+                <div
+                  className="mt-1"
+                  style={{ fontSize: "var(--atlas-text-sm)", lineHeight: 1.45 }}
+                >
+                  {c.focusText}
+                </div>
+              </div>
+              <div className="mt-3 space-y-1.5">
+                {c.planItems.map((item, i) => (
+                  <div
+                    key={item}
+                    className="flex items-start gap-2"
+                    style={{
+                      fontSize: "var(--atlas-text-sm)",
+                      lineHeight: 1.4,
+                    }}
+                  >
+                    <span style={{ color: "#34a0e6", fontWeight: 700 }}>
+                      {i + 1}.
+                    </span>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+              <div
+                className="mt-2 text-right"
+                style={{ color: "#8fa4b4", fontSize: 10 }}
+              >
+                {c.timeBot}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 pt-1">
+            <div
+              className="flex min-w-0 flex-1 items-center gap-2 rounded-full px-3 py-2.5"
+              style={{
+                background: "#fff",
+                color: "#8a9ba8",
+                boxShadow: "0 1px 2px rgba(34, 73, 110, 0.1)",
+              }}
+            >
+              <Paperclip size={16} className="flex-shrink-0" />
+              <span className="min-w-0 flex-1 truncate" style={{ fontSize: 13 }}>
+                {c.placeholder}
+              </span>
+              <Mic size={16} className="flex-shrink-0" />
+            </div>
+            <div
+              className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full"
+              style={{ background: "#40a7e3", color: "#fff" }}
+            >
+              <Send size={16} />
+            </div>
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-function ConsoleBlock({
+function MetricPill({
   label,
-  children,
+  value,
+  muted,
 }: {
   label: string;
-  children: React.ReactNode;
+  value: number;
+  muted?: boolean;
 }) {
   return (
     <div
-      className="px-4 py-3"
+      className="rounded-xl px-2.5 py-2"
       style={{
-        background: "var(--atlas-surface)",
-        border: "1px solid var(--atlas-line)",
-        borderRadius: "var(--atlas-radius-md)",
-        boxShadow: "inset 0 1px 0 0 var(--atlas-inner-highlight)",
+        background: muted ? "#f7f2f1" : "#eef7fd",
+        border: `1px solid ${muted ? "#eeddd8" : "#d7ebfa"}`,
       }}
     >
       <div
-        className="atlas-mono mb-2 flex items-center gap-2"
         style={{
           fontSize: 10,
-          letterSpacing: "0.22em",
-          color: "var(--atlas-text-subtle)",
+          color: muted ? "#b56c5c" : "#3188c8",
+          fontWeight: 600,
         }}
       >
-        <span
-          className="h-1 w-1 rotate-45"
-          style={{ background: "var(--atlas-electric)" }}
-        />
-        {label.toUpperCase()}
+        {label}
       </div>
-      {children}
+      <div className="mt-1 flex items-baseline gap-1">
+        <span
+          className="atlas-mono"
+          style={{ fontSize: 16, color: "#111820", lineHeight: 1 }}
+        >
+          {value}
+        </span>
+        <span style={{ fontSize: 10, color: "#94a4b2" }}>/10</span>
+      </div>
     </div>
   );
 }

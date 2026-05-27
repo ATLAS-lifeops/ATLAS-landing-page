@@ -55,7 +55,7 @@ export function ProductLoop({ lang }: { lang: Lang }) {
               className="h-px w-10"
               style={{ background: "var(--panel-line-strong)" }}
             />
-            {lang === "ru" ? "ПРОДУКТ" : "PRODUCT"}
+            {lang === "ru" ? "Продукт" : "Product"}
           </div>
           <h2
             className="mt-6"
@@ -168,7 +168,7 @@ function SideCard({ node, align }: { node: SideNode; align: "left" | "right" }) 
           color: "var(--panel-text-subtle)",
         }}
       >
-        {node.label.toUpperCase()}
+        {node.label}
       </div>
 
       {/* Title */}
