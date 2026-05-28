@@ -88,7 +88,7 @@ export function AgentsNetwork({ lang }: { lang: Lang }) {
                 className="h-px w-10"
                 style={{ background: "var(--panel-line-strong)" }}
               />
-              {lang === "ru" ? "АГЕНТЫ" : "AGENTS"}
+              {lang === "ru" ? "Агенты" : "Agents"}
             </div>
             <h2
               className="mt-6"
@@ -224,28 +224,7 @@ function ForegroundGraph({
           cursor: "pointer",
         }}
       >
-        <AtlasMark size={58} glow />
-        <div
-          className="mt-4 atlas-mono"
-          style={{
-            fontSize: 10,
-            letterSpacing: "0.28em",
-            color: "var(--panel-text-subtle)",
-          }}
-        >
-          ATLAS
-        </div>
-        <div
-          className="atlas-mono"
-          style={{
-            fontSize: 12,
-            letterSpacing: "0.08em",
-            color: "var(--panel-text)",
-            marginTop: 3,
-          }}
-        >
-          {core[0].replace("ATLAS ", "")}
-        </div>
+        <AtlasMark size={96} glow variant="inverse" />
         {coreActive && (
           <div
             className="mt-4"
@@ -370,17 +349,7 @@ function MobileGraph({
           transition: "min-height 240ms ease, padding 240ms ease",
         }}
       >
-        <AtlasMark size={42} glow />
-        <div
-          className="mt-3 atlas-mono"
-          style={{
-            fontSize: 10,
-            letterSpacing: "0.24em",
-            color: "var(--panel-text-subtle)",
-          }}
-        >
-          ATLAS · CORE
-        </div>
+        <AtlasMark size={72} glow variant="inverse" />
         {coreActive && (
           <div
             className="mt-3"
