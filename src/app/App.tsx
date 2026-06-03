@@ -99,7 +99,7 @@ function ThemeToggle({
       onClick={toggle}
       aria-label="toggle theme"
       aria-pressed={theme === "dark"}
-      className="group relative inline-flex h-[42px] w-[84px] items-center justify-between px-2.5 transition-all hover:-translate-y-px"
+      className="group relative inline-flex h-[42px] w-[92px] items-center justify-between px-3 transition-all hover:-translate-y-px"
       style={{
         border: "1px solid color-mix(in oklab, var(--atlas-line-strong) 72%, var(--atlas-electric) 28%)",
         borderRadius: 999,
@@ -131,7 +131,7 @@ function ThemeToggle({
         className="absolute top-1 flex h-[34px] w-[34px] items-center justify-center rounded-full transition-transform duration-300"
         style={{
           left: 4,
-          transform: theme === "dark" ? "translateX(40px)" : "translateX(0)",
+          transform: theme === "dark" ? "translateX(48px)" : "translateX(0)",
           background:
             theme === "dark"
               ? "var(--atlas-graphite-soft)"

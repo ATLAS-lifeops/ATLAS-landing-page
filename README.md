@@ -1,9 +1,9 @@
-# ATLAS Landing
+<h1 align="center">ATLAS Landing</h1>
 
 Лендинг ATLAS — мультиагентного life tracker / life operating system в Telegram.
 Проект собран на Vite, React и Tailwind CSS, production-сборка отдается через nginx.
 
-## Структура
+<h2 align="center">Структура</h2>
 
 ```text
 .
@@ -21,7 +21,7 @@
 └── vite.config.ts
 ```
 
-## Локальный запуск
+<h2 align="center">Локальный запуск</h2>
 
 ```bash
 npm install
@@ -30,7 +30,7 @@ npm run dev
 
 Vite выведет локальный адрес, обычно `http://localhost:5173`.
 
-## Запуск через Docker
+<h2 align="center">Запуск через Docker</h2>
 
 ```bash
 docker compose -f infra/compose/docker-compose.yml up --build -d
@@ -44,7 +44,7 @@ docker compose -f infra/compose/docker-compose.yml up --build -d
 docker compose -f infra/compose/docker-compose.yml down
 ```
 
-## Production build
+<h2 align="center">Production build</h2>
 
 ```bash
 npm run build
@@ -52,7 +52,7 @@ npm run build
 
 Готовые статические файлы появятся в `dist/`.
 
-## GitHub Pages
+<h2 align="center">GitHub Pages</h2>
 
 Деплой настроен через GitHub Actions: `.github/workflows/deploy-pages.yml`.
 После push в ветку `main` или `master` workflow соберет проект и опубликует `dist` на GitHub Pages.
