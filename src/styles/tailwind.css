@@ -1,0 +1,23 @@
+@import 'tailwindcss' source(none);
+@source '../**/*.{js,ts,jsx,tsx}';
+
+@import 'tw-animate-css';
+@import './globals.css';
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-atlas-canvas: var(--atlas-canvas);
+  --color-atlas-surface: var(--atlas-surface);
+  --color-atlas-graphite: var(--atlas-graphite);
+  --color-atlas-graphite-soft: var(--atlas-graphite-soft);
+  --color-atlas-silver: var(--atlas-silver);
+  --color-atlas-line: var(--atlas-line);
+  --color-atlas-line-strong: var(--atlas-line-strong);
+  --color-atlas-text: var(--atlas-text);
+  --color-atlas-text-muted: var(--atlas-text-muted);
+  --color-atlas-text-subtle: var(--atlas-text-subtle);
+  --color-atlas-electric: var(--atlas-electric);
+  --color-atlas-cyan: var(--atlas-cyan);
+}

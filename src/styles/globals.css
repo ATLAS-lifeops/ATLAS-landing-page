@@ -1,0 +1,461 @@
+/* ATLAS brand tokens — edit here to retune the whole landing.
+   Font @import lives in fonts.css so it stays at the top of the cascade. */
+:root {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Surfaces — warm paper light, deep graphite dark */
+  --atlas-canvas: #f3f1ec;
+  --atlas-canvas-2: #efece5;
+  --atlas-surface: #fbfaf6;
+  --atlas-surface-2: #f7f5ef;
+  --atlas-surface-elevated: rgba(251, 250, 246, 0.78);
+  --atlas-graphite: #0a0c10;
+  --atlas-graphite-soft: #14171d;
+  --atlas-silver: #c6c8cd;
+  --atlas-line: rgba(10, 12, 16, 0.06);
+  --atlas-line-strong: rgba(10, 12, 16, 0.12);
+  --atlas-line-soft: rgba(10, 12, 16, 0.04);
+  --atlas-text: #0a0c10;
+  --atlas-text-muted: #4f5663;
+  --atlas-text-subtle: #8a8f99;
+  --atlas-inner-highlight: rgba(255, 255, 255, 0.8);
+
+  /* Accents — restrained editorial blue, cyan only as micro-signal */
+  --atlas-electric: #1f4ed8;
+  --atlas-electric-soft: rgba(31, 78, 216, 0.10);
+  --atlas-cyan: #4cb5c4;
+  --atlas-glow: rgba(31, 78, 216, 0.10);
+  --atlas-glow-soft: rgba(76, 181, 196, 0.06);
+
+  /* Radii */
+  --atlas-radius-sm: 8px;
+  --atlas-radius-md: 14px;
+  --atlas-radius-lg: 20px;
+  --atlas-radius-xl: 28px;
+
+  /* Spacing scale */
+  --atlas-space-1: 4px;
+  --atlas-space-2: 8px;
+  --atlas-space-3: 12px;
+  --atlas-space-4: 16px;
+  --atlas-space-5: 24px;
+  --atlas-space-6: 32px;
+  --atlas-space-7: 48px;
+  --atlas-space-8: 64px;
+  --atlas-space-9: 96px;
+
+  /* Shadows — soft, paper-like */
+  --atlas-shadow-sm: 0 1px 1px rgba(10, 12, 16, 0.025),
+    0 6px 18px rgba(10, 12, 16, 0.035);
+  --atlas-shadow-md: 0 2px 4px rgba(10, 12, 16, 0.04),
+    0 16px 40px rgba(10, 12, 16, 0.06);
+  --atlas-shadow-glow: 0 0 0 1px rgba(10, 12, 16, 0.08),
+    0 24px 60px rgba(10, 12, 16, 0.08);
+
+  /* Type scale */
+  --atlas-text-xs: 12px;
+  --atlas-text-sm: 13px;
+  --atlas-text-base: 15px;
+  --atlas-text-md: 17px;
+  --atlas-text-lg: 22px;
+  --atlas-text-xl: 30px;
+  --atlas-text-2xl: 44px;
+  --atlas-text-3xl: 64px;
+
+  /* Borders */
+  --atlas-border-hairline: 1px solid var(--atlas-line);
+  --atlas-border-strong: 1px solid var(--atlas-line-strong);
+}
+
+.dark {
+  --atlas-canvas: #0a0c11;
+  --atlas-canvas-2: #0c0f14;
+  --atlas-surface: #11141a;
+  --atlas-surface-2: #161a21;
+  --atlas-surface-elevated: rgba(22, 26, 33, 0.72);
+  --atlas-graphite: #eef1f6;
+  --atlas-graphite-soft: #c2c6ce;
+  --atlas-silver: #2a2f3a;
+  --atlas-line: rgba(255, 255, 255, 0.05);
+  --atlas-line-strong: rgba(255, 255, 255, 0.10);
+  --atlas-line-soft: rgba(255, 255, 255, 0.03);
+  --atlas-text: #e8ebf1;
+  --atlas-text-muted: #8a909c;
+  --atlas-text-subtle: #5f6571;
+  --atlas-inner-highlight: rgba(255, 255, 255, 0.04);
+  --atlas-electric: #6c8cff;
+  --atlas-electric-soft: rgba(108, 140, 255, 0.10);
+  --atlas-cyan: #6fc6d3;
+  --atlas-glow: rgba(108, 140, 255, 0.10);
+  --atlas-glow-soft: rgba(111, 198, 211, 0.05);
+  --atlas-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 6px 18px rgba(0, 0, 0, 0.35);
+  --atlas-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5),
+    0 16px 44px rgba(0, 0, 0, 0.45);
+  --atlas-shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Inverted panel tokens (used by ProductLoop):
+   in light theme the panel is graphite, in dark theme it's milky. */
+:root {
+  --panel-bg: #0a0c10;
+  --panel-bg-2: #14171d;
+  --panel-text: #f1f3f7;
+  --panel-text-muted: rgba(241, 243, 247, 0.62);
+  --panel-text-subtle: rgba(241, 243, 247, 0.4);
+  --panel-line: rgba(255, 255, 255, 0.08);
+  --panel-line-strong: rgba(255, 255, 255, 0.16);
+  --panel-card: rgba(255, 255, 255, 0.035);
+  --panel-card-active: rgba(255, 255, 255, 0.06);
+  --panel-accent: #6c8cff;
+  --panel-cyan: #7fc8d6;
+}
+.dark {
+  --panel-bg: #f4f2eb;
+  --panel-bg-2: #ecebe4;
+  --panel-text: #0a0c10;
+  --panel-text-muted: rgba(10, 12, 16, 0.62);
+  --panel-text-subtle: rgba(10, 12, 16, 0.42);
+  --panel-line: rgba(10, 12, 16, 0.09);
+  --panel-line-strong: rgba(10, 12, 16, 0.16);
+  --panel-card: rgba(255, 255, 255, 0.55);
+  --panel-card-active: rgba(255, 255, 255, 0.85);
+  --panel-accent: #1f4ed8;
+  --panel-cyan: #4cb5c4;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background: var(--atlas-canvas);
+  color: var(--atlas-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.atlas-mono {
+  font-family: var(--font-mono);
+}
+
+/* Logo: PNG in light theme, SVG fallback in dark theme */
+.dark .atlas-mark__light {
+  display: none !important;
+}
+.dark .atlas-mark__dark {
+  display: block !important;
+}
+
+/* Utility classes consumed across components */
+.atlas-card {
+  background: var(--atlas-surface);
+  border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-radius-lg);
+  box-shadow: var(--atlas-shadow-sm),
+    inset 0 1px 0 0 var(--atlas-inner-highlight);
+}
+.atlas-glass {
+  background: var(--atlas-surface-elevated);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-radius-xl);
+  box-shadow: var(--atlas-shadow-md);
+}
+
+.atlas-hairline {
+  border: var(--atlas-border-hairline);
+}
+
+/* Slow drift animation for diamond network background */
+@keyframes atlas-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-12px, -8px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes atlas-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+@keyframes atlas-core-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(31, 78, 216, 0.10),
+      0 0 30px rgba(31, 78, 216, 0.06);
+  }
+  50% {
+    box-shadow: 0 0 0 18px rgba(31, 78, 216, 0),
+      0 0 60px rgba(31, 78, 216, 0.10);
+  }
+}
+.atlas-core-pulse {
+  animation: atlas-core-pulse 3.6s ease-in-out infinite;
+}
+.atlas-drift-slow {
+  animation: atlas-drift 22s ease-in-out infinite;
+}
+.atlas-pulse-line {
+  animation: atlas-pulse 6s ease-in-out infinite;
+}
+
+@keyframes atlas-launch-route-signal {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  46% {
+    opacity: 0.9;
+  }
+  72% {
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes atlas-launch-arrow-pulse {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.68;
+    transform: translateY(2px);
+  }
+}
+
+.atlas-launch-route-signal {
+  stroke-dasharray: 15 85;
+  filter: drop-shadow(0 0 7px color-mix(in oklab, var(--atlas-cyan) 42%, transparent));
+  opacity: 0;
+  animation: atlas-launch-route-signal 5.2s cubic-bezier(0.45, 0, 0.2, 1)
+    infinite;
+}
+
+.atlas-launch-mobile-arrow {
+  animation: atlas-launch-arrow-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes atlas-gate-drift-a {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 16px -10px;
+  }
+}
+
+@keyframes atlas-gate-drift-b {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: -12px 14px;
+  }
+}
+
+@keyframes atlas-gate-drift-c {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 10px 12px;
+  }
+}
+
+@keyframes atlas-gate-line {
+  0%,
+  100% {
+    opacity: 0.16;
+  }
+  44% {
+    opacity: 0.38;
+  }
+  72% {
+    opacity: 0.24;
+  }
+}
+
+@keyframes atlas-gate-link-signal {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.7;
+  }
+  48% {
+    opacity: 0.88;
+  }
+  78% {
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes atlas-gate-node {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.86;
+  }
+}
+
+.atlas-gate-drift-a {
+  animation: atlas-gate-drift-a 26s ease-in-out infinite;
+}
+.atlas-gate-drift-b {
+  animation: atlas-gate-drift-b 30s ease-in-out infinite;
+}
+.atlas-gate-drift-c {
+  animation: atlas-gate-drift-c 34s ease-in-out infinite;
+}
+.atlas-gate-line {
+  animation: atlas-gate-line 8.4s ease-in-out infinite;
+}
+.atlas-gate-link-signal {
+  stroke-dasharray: 12 88;
+  filter: drop-shadow(0 0 8px color-mix(in oklab, var(--atlas-cyan) 50%, transparent));
+  opacity: 0;
+  animation: atlas-gate-link-signal 7.8s cubic-bezier(0.45, 0, 0.2, 1)
+    infinite;
+}
+.atlas-gate-node {
+  filter: drop-shadow(0 0 7px color-mix(in oklab, var(--atlas-electric) 28%, transparent));
+  animation: atlas-gate-node 7s ease-in-out infinite;
+}
+
+@keyframes atlas-agent-drift-a {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 10px -7px;
+  }
+}
+@keyframes atlas-agent-drift-b {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: -8px 9px;
+  }
+}
+@keyframes atlas-agent-drift-c {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 7px 8px;
+  }
+}
+@keyframes atlas-agent-line-fade {
+  0%,
+  100% {
+    opacity: 0.44;
+  }
+  45% {
+    opacity: 0.88;
+  }
+  72% {
+    opacity: 0.62;
+  }
+}
+@keyframes atlas-agent-impulse {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 180;
+  }
+  28% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.32;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -180;
+  }
+}
+@keyframes atlas-agent-core-wave {
+  0%,
+  100% {
+    opacity: 0.24;
+  }
+  45% {
+    opacity: 0.68;
+  }
+}
+.atlas-agent-drift-a {
+  animation: atlas-agent-drift-a 24s ease-in-out infinite;
+}
+.atlas-agent-drift-b {
+  animation: atlas-agent-drift-b 28s ease-in-out infinite;
+}
+.atlas-agent-drift-c {
+  animation: atlas-agent-drift-c 31s ease-in-out infinite;
+}
+.atlas-agent-bg-line {
+  animation: atlas-agent-line-fade 10s ease-in-out infinite;
+}
+.atlas-agent-bg-impulse {
+  animation: atlas-agent-impulse 13s ease-in-out infinite;
+}
+.atlas-agent-core-wave {
+  animation: atlas-agent-core-wave 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-agent-drift-a,
+  .atlas-agent-drift-b,
+  .atlas-agent-drift-c,
+  .atlas-agent-bg-line,
+  .atlas-agent-bg-impulse,
+  .atlas-agent-core-wave,
+  .atlas-core-pulse,
+  .atlas-launch-route-signal,
+  .atlas-launch-mobile-arrow,
+  .atlas-gate-drift-a,
+  .atlas-gate-drift-b,
+  .atlas-gate-drift-c,
+  .atlas-gate-line,
+  .atlas-gate-link-signal,
+  .atlas-gate-node {
+    animation: none !important;
+  }
+
+  .atlas-launch-route-signal,
+  .atlas-gate-link-signal {
+    display: none;
+  }
+}
