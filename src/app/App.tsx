@@ -32,8 +32,13 @@ import { i18n, type Lang } from "./components/i18n";
 
 const GITHUB_URL = "https://github.com/ATLAS-lifeops/ATLAS";
 const TELEGRAM_URL = "https://t.me/atlaslifeops";
+const LANG_STORAGE_KEY = "atlas-lang";
 
 type Theme = "light" | "dark";
+
+function isLang(value: string | null): value is Lang {
+  return value === "ru" || value === "en";
+}
 
 function getScheduledTheme(now = new Date()): Theme {
   const hour = now.getHours();
@@ -618,12 +623,16 @@ export default function App() {
   const [theme, toggleTheme] = useTheme();
   const [lang, setLang] = useState<Lang | null>(() => {
     if (typeof window === "undefined") return null;
-    return (window.localStorage.getItem("atlas-lang") as Lang | null) ?? null;
+    const cachedLang = window.localStorage.getItem(LANG_STORAGE_KEY);
+
+    if (isLang(cachedLang)) return cachedLang;
+    if (cachedLang) window.localStorage.removeItem(LANG_STORAGE_KEY);
+    return null;
   });
 
   const choose = (l: Lang) => {
     setLang(l);
-    window.localStorage.setItem("atlas-lang", l);
+    window.localStorage.setItem(LANG_STORAGE_KEY, l);
   };
 
   if (!lang) return <LanguageGate onSelect={choose} />;
@@ -1341,7 +1350,7 @@ export default function App() {
               </div>
               <button
                 onClick={() => {
-                  window.localStorage.removeItem("atlas-lang");
+                  window.localStorage.removeItem(LANG_STORAGE_KEY);
                   setLang(null);
                 }}
                 className="mt-4 inline-flex items-center gap-2 transition-colors hover:text-[var(--atlas-text)]"
